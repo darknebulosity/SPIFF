@@ -356,7 +356,7 @@ def analyze_file(
     dprint(f"Pixel solid angle (median) ~ {omega_sr:.3e} sr")
 
     _test_idx = psf_cube.shape[0] // 2
-    _sum_pix = float(np.nansum(psf_cube[_test_idx]))
+    _sum_pix = float(np.nansum(psf_cube[_test_idx][-1]))
     dprint(f"PSF pixel-sum check @ idx={_test_idx}: sum≈{_sum_pix:.6g} (expect ~1 on det grid)")
     
     h_img, w_img = img.shape  # (rows, cols) = (y, x)
