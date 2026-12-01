@@ -105,9 +105,11 @@ def select_spherex_psf(
     cards in y-fast order even though the cube is x-fast. Reconstructing the
     independent detector axes makes this work with both old and fixed headers.
     """
-    cube = np.asarray(psf_cube)
-    if cube.ndim != 3 or cube.shape[0] <= 0:
-        raise ValueError(f"Expected a non-empty 3-D PSF cube, got shape {cube.shape}")
+    cube = np.asarray(psf_cube, dtype = object)
+    
+    #temp disabled to allow non-cube epsf
+    #if cube.ndim != 3 or cube.shape[0] <= 0:
+    #   raise ValueError(f"Expected a non-empty 3-D PSF cube, got shape {cube.shape}")
 
     oversamp = int(psf_header.get("OVERSAMP", 10))
     if oversamp <= 0:
@@ -124,7 +126,7 @@ def select_spherex_psf(
     if x_centers.size == 0 and y_centers.size == 0:
         plane_index = int(cube.shape[0] // 2)
         return SpherexPsfSelection(
-            image=np.asarray(cube[plane_index], dtype=float),
+            image=np.asarray(cube[plane_index][-1], dtype=float),
             plane_index=plane_index,
             oversamp=oversamp,
             detector_x_px=detector_x,
@@ -155,7 +157,7 @@ def select_spherex_psf(
     iy = int(np.argmin(np.abs(y_centers - detector_y)))
     plane_index = int(iy * ncols + ix)
     return SpherexPsfSelection(
-        image=np.asarray(cube[plane_index], dtype=float),
+        image=np.asarray(cube[plane_index][-1], dtype=float),
         plane_index=plane_index,
         oversamp=oversamp,
         detector_x_px=detector_x,
