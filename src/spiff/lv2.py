@@ -254,7 +254,7 @@ DEFAULT_RA  = 124.3726489270054
 DEFAULT_DEC = -61.91325512786739
 SEARCH_RADIUS_ARCMIN = 1.0     # radius for ObsCore search
 #CATALOGS = ("spherex_qr", "spherex_qr_deep")
-CATALOGS = ("spherex_qr2", "spherex_qr2_deep")
+CATALOGS = ("spherex_dr1", "spherex_dr1_deep")
 FIT_RADIUS_PX = 4.0
 ULTRANEST_QUIET = True
 USE_ULTRANEST = True  # set False to skip UltraNest and use SciPy-only in analyzer
@@ -999,7 +999,7 @@ def _irsa_query_sia_csv_with_retries(params: list[tuple[str, str]], max_retries:
             raise
     raise last_exc
 
-def query_obscore_sia2(ra, dec, radius_arcmin=1.0, collections=("spherex_qr2", "spherex_qr2_deep")):
+def query_obscore_sia2(ra, dec, radius_arcmin=1.0, collections=("spherex_dr1", "spherex_dr1_deep")):
     """
     Query SPHEREx discovery via IRSA SIA2 in one step.
     Returns DataFrame with the same downstream columns used by query_obscore().
