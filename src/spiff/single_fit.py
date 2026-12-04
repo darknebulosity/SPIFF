@@ -1741,7 +1741,7 @@ def analyze_file(
         chi2 = np.sum(((data - model)**2) * ivar * fit_mask)
         return -0.5*chi2
 
-    sampler = ultranest.ReactiveNestedSampler(['flux','dx','dy'], loglike, prior_transform)
+    sampler = ultranest.ReactiveNestedSampler(['flux','dx','dy'], loglike, prior_transform, vectorized=True)
     if debug:
         dprint("About to launch UltraNest with initial guess:")
         dprint(f"  flux0={flux0:.6g} [MJy/sr], dx0={init_dx:.3f} px, dy0={init_dy:.3f} px")
